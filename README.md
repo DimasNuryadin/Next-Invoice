@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next-Invoice (Archived)
 
-## Getting Started
+> **Status: Archived / Read-Only**
+>
+> This repository has been **migrated and superseded** by the unified monorepo:
+> **https://github.com/DimasNuryadin/Invoice-Management-V2** *(currently private — located under `apps/web`)*
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+## Security Notice
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Do not deploy this legacy repository to production.** It is preserved purely for historical reference. Known issues fixed in **Invoice Management V2** include:
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+- Client-accessible JWT cookies (`js-cookie` + `btoa`/`atob`) replaced with server-side opaque `HttpOnly` sessions and a same-origin BFF reverse proxy.
+- Non-atomic multi-request invoice creation/edit/deletion replaced with single transactional API operations and optimistic concurrency (`row_version`).
+- Balance calculation bug (showing `subtotal` instead of `total` when no down payment exists) fixed via the shared `decimal.js`-backed `@invoice/invoice-core` package.
+- Fragile single `localStorage` draft state replaced with server-backed drafts.
+- Upgraded from Next.js `13.1.0` / React `18.2` / TypeScript `4.9` (Pages Router) to Next.js `16.5.3` / React `19.3.1` / TypeScript `5.9` / Tailwind CSS `4.3` (App Router).
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## What This Repo Was
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+The legacy **Next.js (Pages Router)** frontend for the Invoice Management System:
+- Invoice creation & editing wizard (`step-1` / `step-2`)
+- Client/invoice listing and company search
+- Discount, tax, shipping, and down payment inputs
+- Invoice preview & browser printing
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Current Development
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+All active development, bug fixes, tests, and documentation now happen in **Invoice-Management-V2**:
+- Frontend: `apps/web`
+- Backend: `apps/api`
+- Shared packages: `packages/{contracts,invoice-core,validation,database}`
